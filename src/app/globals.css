@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/* Font Configuration */
+@layer base {
+
+  /* Apply Work Sans as default font for all text */
+  body {
+    font-family: var(--font-work-sans), system-ui, sans-serif;
+  }
+
+  /* Apply Sora font to headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sora), system-ui, sans-serif;
+  }
+
+  /* Poppins font utility class */
+  .font-poppins {
+    font-family: var(--font-poppins), sans-serif;
+  }
+}
+
+.heading-line {
+  position: relative;
+}
+
+.heading-line::after {
+  content: "";
+  position: absolute;
+  margin-left: 20%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 363px;
+  height: 2px;
+  background: linear-gradient(90deg, #5095FF 0%, #ADCEFF 100%);
+  
+  @media (max-width: 1240px) {
+    display: none;
+  }
+}
+
+/* Hero Swiper Styles */
+.hero-swiper .swiper-pagination {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: 16px !important;
+  left: auto !important;
+  transform: none !important;
+  z-index: 10 !important;
+  display: flex !important;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+  margin: 0 4px !important;
+  transition: all 0.3s ease !important;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  background: #1FA971 !important;
+  transform: scale(1.2) !important;
+}
+
+/* Swiper Styles for Virtual Office Locations */
+.virtual-office-swiper .swiper-pagination {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: 24px !important;
+}
+
+.virtual-office-swiper .swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: #d1d5db !important;
+  opacity: 1 !important;
+  margin: 0 4px !important;
+}
+
+.virtual-office-swiper .swiper-pagination-bullet-active {
+  background: #1FA971 !important;
+}
+
+/* Show pagination on all screen sizes for virtual office locations */
+.virtual-office-swiper .swiper-pagination {
+  display: flex !important;
+}
+
+/* Amenities Swiper Styles */
+.amenities-swiper .swiper-pagination {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: 24px !important;
+}
+
+.amenities-swiper .swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: #d1d5db !important;
+  opacity: 1 !important;
+  margin: 0 4px !important;
+}
+
+.amenities-swiper .swiper-pagination-bullet-active {
+  background: #1FA971 !important;
+}
+
+/* Testimonials Swiper Styles */
+.testimonials-swiper .swiper-pagination {
+  position: relative !important;
+  bottom: auto !important;
+  margin-top: 24px !important;
+}
+
+.testimonials-swiper .swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: #d1d5db !important;
+  opacity: 1 !important;
+  margin: 0 4px !important;
+}
+
+.testimonials-swiper .swiper-pagination-bullet-active {
+  background: #1FA971 !important;
+}
+
+/* Hide scrollbar for webkit browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari and Opera */
+}

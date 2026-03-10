@@ -1,0 +1,22 @@
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_6128_4292)">
+<path d="M12.9998 8.34238C14.8952 8.34238 16.4317 6.80585 16.4317 4.91045C16.4317 3.01504 14.8952 1.47852 12.9998 1.47852C11.1044 1.47852 9.56787 3.01504 9.56787 4.91045C9.56787 6.80585 11.1044 8.34238 12.9998 8.34238Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13.1226 3.43945L12.3872 4.91025H13.6129L12.9755 6.3811" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M16.2893 5.89062H25.0117V8.34199C24.3342 8.34199 1.66577 8.34199 0.988281 8.34199V5.89062H9.71074" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M8.34229 22.5603H22.0759C22.885 22.5603 23.5408 21.9044 23.5408 21.0954V8.34229H2.45898V21.0954C2.45898 21.9044 3.11484 22.5603 3.92383 22.5603H4.42007" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.76796 23.9467C8.5338 23.1809 8.5338 21.9392 7.76796 21.1734C7.00211 20.4075 5.76044 20.4075 4.99459 21.1734C4.22875 21.9392 4.22875 23.1809 4.99459 23.9467C5.76044 24.7126 7.00211 24.7126 7.76796 23.9467Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.6387 22.5601L19.6192 24.5211H21.5803V22.5601H18.6387Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M21.0896 10.7935H17.6577V20.1086H21.0896V10.7935Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.6574 11.7744H15.6963V13.7355H17.6574V11.7744Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M17.6574 17.1675H15.6963V19.1286H17.6574V17.1675Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M12.2643 10.7935H4.91016V13.2448H12.2643V10.7935Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.91016 15.6963H12.2643" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M4.91016 18.1475H12.2643" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.40059 3.92969H2.94922V5.89077H5.40059V3.92969Z" stroke="#00255D" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_6128_4292">
+<rect width="25" height="25" fill="white" transform="translate(0.5 0.5)"/>
+</clipPath>
+</defs>
+</svg>
