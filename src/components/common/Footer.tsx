@@ -83,9 +83,9 @@ const Footer = () => {
                       </div>
                     )}
                   </div>
-                  <Link href="/premium-workspace" className="block text-white hover:text-white/80 transition-colors">
+                  {/* <Link href="/premium-workspace" className="block text-white hover:text-white/80 transition-colors">
                     Premium Workspace
-                  </Link>
+                  </Link> */}
                   <Link href="/refer-and-earn" className="block text-white hover:text-white/80 transition-colors">
                     Refer & Earn
                   </Link>
@@ -183,9 +183,9 @@ const Footer = () => {
                       </div>
                     )}
                   </div>
-                  <Link href="/premium-workspace" className="block text-white hover:text-white/80 transition-colors">
+                  {/* <Link href="/premium-workspace" className="block text-white hover:text-white/80 transition-colors">
                     Premium Workspace
-                  </Link>
+                  </Link> */}
                   <Link href="/refer-and-earn" className="block text-white hover:text-white/80 transition-colors">
                     Refer & Earn
                   </Link>

@@ -46,19 +46,28 @@ const OurJourney = () => {
             <div className="w-[100%] md:w-[50%] lg:w-[60%] space-y-6">
               <div>
                 <p className="text-gray-600 text-[14px] font-poppins leading-relaxed">
-                  We&apos;re Launchwise, a team on a mission to redefine how people work and connect. What began as one vision is now a network of vibrant workspaces built to spark creativity, foster collaboration, and support growth at every stage.
+                  Welcome to Launchwise — where your business presence begins.
+
                 </p>
               </div>
               
               <div>
                 <p className="text-gray-600 text-[14px] font-poppins leading-relaxed">
-                  From day one, we set out to create more than desks - an ecosystem where entrepreneurs, freelancers, startups, and businesses thrive. Every space is designed with purpose, from quiet zones for focus to lively areas for ideas.
+                 At Launchwise, we started with a simple idea — businesses shouldn’t need expensive office spaces to build a credible presence. We saw how startups, freelancers, and growing companies needed professional addresses and reliable support without the burden of long-term leases.
+
                 </p>
               </div>
 
               <div>
                 <p className="text-gray-600 text-[14px] font-poppins leading-relaxed">
-                  At Launchwise, you&apos;ll find more than workstations. You&apos;ll find a community that supports you, events that inspire you, and resources that help you grow.
+                  That’s why we set out to create virtual office solutions that make it easier for businesses to register, operate, and grow from anywhere. By combining premium business locations with seamless support services, we help companies build trust and stay compliant while focusing on what matters most: their growth.
+
+                </p>
+              </div>
+              <div>
+                <p className="text-gray-600 text-[14px] font-poppins leading-relaxed">
+                  At Launchwise, we’re proud to support a new generation of businesses that believe flexibility and professionalism can go hand in hand.
+
                 </p>
               </div>
 

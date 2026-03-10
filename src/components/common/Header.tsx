@@ -75,10 +75,10 @@ const   Header = () => {
           </div>
 
           <Link 
-            href="/premium-workspace" 
+            href="/about-us" 
             className="text-gray-700 hover:text-[#1FA971] transition-colors font-medium"
           >
-            Premium WorkSpaces
+            About Us
           </Link>
         </nav>
 

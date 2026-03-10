@@ -9,9 +9,9 @@ const ThoughtfulWorkspaces = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
 
   const stats = [
-    { number: "500+", label: "Happy Clients" },
-    { number: "20+", label: "Premium Locations" },
-    { number: "24/7", label: "Access Available" }
+    { number: "500+", label: " Happy Businesses" },
+    { number: "20+", label: "Premium Business Locations" },
+    { number: "24/7", label: "Support & Mail Handling" }
   ];
 
   return (
@@ -40,14 +40,14 @@ const ThoughtfulWorkspaces = () => {
               {/* Main Heading */}
               <div className="text-center mb-4">
                 <h2 className="text-2xl md:text-3xl lg:text-4xl font-poppins font-bold text-zinc-800 tracking-wide">
-                  Office <span className="from-[#015AE3] to-[#01327D] bg-gradient-to-r text-transparent bg-clip-text">Spaces</span> That Inspire Growth
+                  <span className="from-[#015AE3] to-[#01327D] bg-gradient-to-r text-transparent bg-clip-text">Virtual Office </span> Solutions That Power Modern Businesses
                 </h2>
               </div>
 
               {/* Description */}
               <div className="text-center mb-8">
                 <p className="text-zinc-500 text-base md:text-normal leading-relaxed max-w-4xl mx-auto">
-                  At Launchwise, we blend premium workspaces with a thriving community, giving professionals and businesses the perfect environment to connect, create, and succeed. All In One inspiring place.
+                   At Launchwise, we believe every business deserves a prestigious address without the burden of a physical office. That’s why we provide premium virtual office solutions that help companies stay compliant and grow with confidence.
                 </p>
               </div>
 

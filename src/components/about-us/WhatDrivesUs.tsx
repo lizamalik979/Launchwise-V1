@@ -9,29 +9,29 @@ const WhatDrivesUs = () => {
   const values = [
     {
       id: 1,
-      title: "Community First",
-      description: "Meaningful connections driving collaboration & growth",
+      title: " Building Trust Through Credibility",
+      description: "Reliable addresses and services you can trust.",
       image: image1,
       gradient: "bg-[#EFF4FF]"
     },
     {
       id: 2,
-      title: "Flexible Workstyles",
-      description: "Work your way, with spaces that adapt to you.",
+      title:  "Empowering Growing Businesses",
+      description: "Built to support businesses to grow and evolve.",
       image: image2,
       gradient: "bg-[#F3ECF7]"
     },
     {
       id: 3,
-      title: "Premium Comfort",
-      description: "Thoughtfully designed workspaces inspiring productivity.",
+      title: "Professionalism That Reflects Your Brand",
+      description: "Reflects professionalism and credibility.",
       image: image3,
       gradient: "bg-[#DCF8F7]"
     },
     {
       id: 4,
-      title: "Innovation Hub",
-      description: "Surrounded by ideas, creativity, and forward thinkers.",
+      title: "Flexibility for the Modern Way of Working",
+      description: "Freedom to operate from anywhere.",
       image: image4,
       gradient: "bg-[#F0F1FF]"
     }
@@ -51,7 +51,7 @@ const WhatDrivesUs = () => {
           {/* Main Heading */}
           <div className="text-center mb-2">
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-zinc-800 tracking-wide">
-              What <span className="from-[#015AE3] to-[#01327D] bg-gradient-to-r text-transparent bg-clip-text">Drives Us</span> Forward
+             The Values That <span className="from-[#015AE3] to-[#01327D] bg-gradient-to-r text-transparent bg-clip-text">Drives LaunchWise</span>
             </h2>
           </div>
 
@@ -59,7 +59,7 @@ const WhatDrivesUs = () => {
           {/* Description */}
           <div className="text-center">
             <p className="text-zinc-500 text-base md:text-normal leading-relaxed max-w-4xl mx-auto">
-              Blending community, content and creativity to bring you more than a desk.
+             What We Stand For
             </p>
           </div>
         </div>

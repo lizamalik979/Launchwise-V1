@@ -20,21 +20,26 @@ const Faq = () => {
 
   const faqData: FaqItem[] = [
     {
-      question: "What types of workspaces do you offer?",
-      answer: "We offer fully-equipped private offices, shared workspaces, and meeting rooms to suit businesses of all sizes."
+      question: "Who can benefit from Launchwise virtual office services?",
+      answer: "Our services at Launchwise are ideal for startups, entrepreneurs, freelancers, remote companies, and expanding businesses that need a professional business address for registrations, communication, and credibility."
     },
     {
-      question: "Are your workspaces ready to move in?",
-      answer: "Yes, all our workspaces are fully furnished and ready for immediate use, with modern amenities included."
+      question: "Can I use a Launchwise address for company registration or GST?",
+      answer: "Yes. Our virtual office addresses are suitable for business registration and GST compliance, along with the required documentation to support the process."
     },
     {
-      question: "Do you provide business support services?",
-      answer: "Yes, we offer mail handling, call answering, receptionist support, and GST-compliant addresses."
+      question: "How does Launchwise help businesses operate remotely?",
+      answer: "Launchwise provides a verified business address along with support services such as mail handling and compliance documentation, allowing businesses to maintain a professional presence while operating from anywhere."
     },
     {
-      question: "How flexible are your rental plans?",
-      answer: "Our rental plans are flexible, allowing monthly, quarterly, or yearly options based on your business needs."
+      question: "Why choose Launchwise for a virtual office?",
+      answer: "Launchwise focuses on providing credible business addresses, reliable support services, and flexible solutions designed for modern businesses that want to stay professional without the cost of a physical office."
+    },
+    {
+      question: "Is Launchwise suitable for growing businesses?",
+      answer: "Absolutely, many businesses start with a virtual office to reduce overhead costs while maintaining a professional image. As they grow, our services continue to support their evolving needs."
     }
+
   ]
 
   return (

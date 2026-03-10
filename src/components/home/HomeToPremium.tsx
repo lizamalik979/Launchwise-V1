@@ -43,7 +43,7 @@ const HeroSection = () => {
               address.
             </h3>
             <div className="flex justify-start">
-              <Link href="/premium-workspace">
+              <Link href="/about-us">
                 <button className="bg-[#FEEED6] hover:opacity-90 hover:scale-95 text-[#2F2F2F]  px-4 py-1 sm:px-6  rounded-xl text-[10px] md:text-lg font-bold  transition duration-300 flex items-center gap-2 cursor-pointer">
                   Visit Now!{" "}
                   <ArrowRight className="size-3 sm:size-5" strokeWidth={3} />

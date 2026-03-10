@@ -22,7 +22,7 @@ const ReferalJourney = dynamic(() => import('@/components/refer-and-earn/Referal
   ssr: true
 })
 
-const PartnerWithLaunchwise = dynamic(() => import('@/components/refer-and-earn/PartnerWithLaunchwise'), {
+const PartnerWithLaunchwise = dynamic(() => import('@/components/refer-and-earn/PartnerWithLaunchWise'), {
   loading: () => <SectionLoader />,
   ssr: true
 })
