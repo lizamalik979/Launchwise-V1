@@ -4,31 +4,23 @@ import { Metadata } from 'next';
 import HeroSection from "@/components/home/HeroHomeSection";
 import DelayedLoad from "@/components/common/DelayedLoad";
 
-const ExploreSpaces = dynamic(() => import("@/components/home/ExploreSpaces"), {
+const CitiesSection = dynamic(() => import("@/components/home/VirtualOfficeLocations"), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse" />
 });
 
-const VirtualOfficeLocations = dynamic(() => import("@/components/home/VirtualOfficeLocations"), {
+const Amenities = dynamic(() => import("@/components/home/Amenty"), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse" />
 });
 
-const CommunitySection = dynamic(() => import("@/components/home/CommunitySection"), {
+const FeaturesSection = dynamic(() => import("@/components/home/CommunitySection"), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse" />
 });
 
-const Amenty = dynamic(() => import("@/components/home/Amenty"), {
+const PricingSection = dynamic(() => import("@/components/home/HomeToPremium"), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse" />
 });
 
-const PerfectLocation = dynamic(() => import("@/components/home/PerfectLocation"), {
-  loading: () => <div className="h-96 bg-gray-100 animate-pulse" />
-});
-
-const HomeToPremium = dynamic(() => import("@/components/home/HomeToPremium"), {
-  loading: () => <div className="h-96 bg-gray-100 animate-pulse" />
-});
-
-const Testimonials2 = dynamic(() => import("@/components/home/Testimonials2"), {
+const FaqSection = dynamic(() => import("@/components/home/PerfectLocation"), {
   loading: () => <div className="h-96 bg-gray-100 animate-pulse" />
 });
 
@@ -44,13 +36,11 @@ const DelayedComponents = () => {
   return (
     <DelayedLoad delay={300}>
       <Suspense fallback={<div className="h-96 bg-gray-100 animate-pulse" />}>
-         <ExploreSpaces />
-        <VirtualOfficeLocations />
-        <CommunitySection />
-        <HomeToPremium />
-        <Amenty />
-        <PerfectLocation />
-        <Testimonials2 />
+        <CitiesSection />
+        <Amenities />
+        <FeaturesSection />
+        <PricingSection />
+        <FaqSection />
       </Suspense>
     </DelayedLoad>
   );

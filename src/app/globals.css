@@ -85,12 +85,42 @@
 }
 
 .virtual-office-swiper .swiper-pagination-bullet-active {
-  background: #1FA971 !important;
+  background: #2D7A4F !important;
 }
 
 /* Show pagination on all screen sizes for virtual office locations */
 .virtual-office-swiper .swiper-pagination {
   display: flex !important;
+}
+
+/* Cities Swiper */
+.cities-swiper {
+  padding-bottom: 60px !important;
+}
+
+.cities-swiper .swiper-pagination {
+  position: absolute !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.cities-swiper .swiper-pagination-bullet {
+  width: 8px !important;
+  height: 8px !important;
+  background: #d1d5db !important;
+  opacity: 1 !important;
+  margin: 0 4px !important;
+  transition: all 0.3s ease !important;
+}
+
+.cities-swiper .swiper-pagination-bullet-active {
+  width: 24px !important;
+  border-radius: 9999px !important;
+  background: #1FA971 !important;
 }
 
 /* Amenities Swiper Styles */

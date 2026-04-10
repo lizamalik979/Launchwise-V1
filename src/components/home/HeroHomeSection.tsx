@@ -1,147 +1,164 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
-import one from "../../../public/assets/images/locations/one.webp";
-import two from "../../../public/assets/images/locations/nine.webp";
-import three from "../../../public/assets/images/homepage/three.webp";
-import four from "../../../public/assets/images/homepage/four.webp";
-import five from "../../../public/assets/images/homepage/five.webp";
-import HeroSectionForm from "./HeroSectionForm";
-import PopupForm from "./PopupForm";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules";
-
-// Import Swiper styles
-import "swiper/css";
-import "swiper/css/pagination";
+import { ArrowRight, Shield } from "lucide-react";
+import heroBg from "../../../public/assets/images/homepage/hero.webp";
 
 const HeroSection = () => {
-  const images = [one, two, three, four, five];
-  const [currentSlide, setCurrentSlide] = React.useState(0);
-  const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (formRef.current) {
+      formRef.current.submit();
+    }
+  };
+
   return (
-    <>
-      <div className="px-4 pt-2 md:px-8 md:pt-4 lg:px-20 lg:pt-6">
-        <div className=" mx-auto max-w-[1280px]">
-          {/* Hero Content with Form at Bottom */}
-          <div className="relative bg-[#FBFCFF] shadow-lg">
-            {/* Hero Content - Two Columns */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 py-8 lg:p-12">
-              {/* Left Column - Content */}
-              <div className="flex flex-col justify-center text-center lg:text-left">
-                {/* Main Heading */}
-                <h1 className="text-2xl md:text-2xl lg:text-3xl font-bold text-gray-800 mb-6 leading-tight text-center lg:text-left">
-                  <span className="inline-block">
-                    Premium Business
-                    <span className="bg-[#1FA971] text-white px-2 py-1 ml-2 rounded-lg inline-block mb-1">
-                      Address  
-                    </span>
-                  </span>
-                  <br className="mb-2" />
-                  <span className="inline-block">
-                    Without Renting an
-                    <span className="bg-[#1FA971] text-white px-2 py-1 ml-2 rounded-lg inline-block">
-                      Office
-                    </span>
-                  </span>
-                </h1>
+    <section className="relative min-h-[640px] md:min-h-[720px] w-full overflow-hidden">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={heroBg}
+          alt="Premium workspace background"
+          fill
+          priority
+          className="object-cover"
+          sizes="100vw"
+        />
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-black/30" />
+      </div>
 
-                {/* Subtext */}
-                <p className="text-base md:text-lg font-medium text-gray-600 mb-6 max-w-2xl leading-relaxed mx-auto lg:mx-0">
-                  Launch your business with a prestigious virtual office address in Gurugram. Get a compliant address for GST registration, company incorporation, and business correspondence.
-
-                </p>
-
-                {/* Apply Button */}
-                <button
-                  onClick={() => setIsPopupOpen(true)}
-                  className="flex items-center justify-center gap-2 bg-[#1FA971] text-white cursor-pointer px-6 py-3 rounded-lg font-medium hover:bg-[#0046B3] transition-colors mb-8 lg:mb-16 w-fit mx-auto lg:mx-0"
-                >
-                  <span>Explore Virtual Office Address
-</span>
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
-              </div>
-
-              {/* Right Column - Image Slider */}
-              <div className="relative px-2 lg:-mr-12">
-                {/* Fixed gradient overlay - hidden on mobile */}
-                <div
-                  className="absolute left-0 top-0 w-1/4 h-full pointer-events-none z-10 hidden lg:block"
-                  style={{
-                    background:
-                      "linear-gradient(270.27deg, rgba(251, 252, 255, 0) 0%, rgba(251, 252, 255, 0.8) 100%)",
-                  }}
-                />
-                <Swiper
-                  modules={[Autoplay, Pagination]}
-                  spaceBetween={0}
-                  slidesPerView={1}
-                  autoplay={{
-                    delay: 2000,
-                    disableOnInteraction: false,
-                  }}
-                  pagination={{
-                    clickable: true,
-                    type: "bullets",
-                  }}
-                  loop={true}
-                  className="hero-swiper h-64 lg:h-80"
-                  onSlideChange={(swiper) => setCurrentSlide(swiper.realIndex)}
-                >
-                  {images.map((image, index) => (
-                    <SwiperSlide key={index}>
-                      <div className="relative w-full h-full rounded-xl overflow-hidden">
-                        <Image
-                          src={image}
-                          alt={`Workspace ${index + 1}`}
-                          fill
-                          className="object-cover"
-                          priority={index === 0}
-                          sizes="(max-width: 768px) 100vw, 50vw"
-                        />
-                      </div>
-                    </SwiperSlide>
-                  ))}
-                </Swiper>
-                {/* Manual Pagination Dots */}
-                <div className="flex justify-center mt-4 gap-2">
-                  {images.map((_, index) => (
-                    <div
-                      key={index}
-                      className={`cursor-pointer transition-all duration-300 ${
-                        index === currentSlide
-                          ? "w-6 h-2 rounded-full bg-[#1FA971]"
-                          : "w-2 h-2 rounded-full bg-gray-300 hover:bg-[#1FA971]"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </div>
+      {/* Content */}
+      <div className="relative z-10 px-4 md:px-8 lg:px-12 xl:px-20 py-12 md:py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-16 items-center">
+          {/* Left Column */}
+          <div className="text-white lg:col-span-7 min-w-0">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-white text-xs md:text-sm font-medium px-4 py-2 rounded-full mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#4CAF7D]" />
+              Premium Virtual Office Network
             </div>
 
-            {/* Form Section - Positioned at Bottom */}
-            <div className="absolute bottom-[-410px] sm:bottom-[-410px] md:bottom-[-200px] lg:bottom-[-200px] left-0 right-0 z-30">
-              <HeroSectionForm />
+            {/* Headline */}
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[2.75rem] xl:text-6xl font-bold leading-tight mb-5">
+              Your Business Address,
+              <br />
+              <span>Everywhere</span> in India
+            </h1>
+
+            {/* Subtitle */}
+            <p className="text-base md:text-lg text-white/85 max-w-xl leading-relaxed mb-6">
+             Premium virtual office addresses, GST registration, company incorporation, and compliance — set up in top cities without a lease.
+            </p>
+
+            {/* Trust signal */}
+            <div className="flex items-center gap-2 text-sm text-white/80">
+              <Shield className="w-4 h-4 text-[#4CAF7D]" />
+              <span>Trusted by 10,000+ businesses across India</span>
+            </div>
+          </div>
+
+          {/* Right Column - Form Card */}
+          <div className="w-full max-w-md lg:max-w-none lg:col-span-5 lg:ml-auto">
+            <div className="bg-white rounded-2xl shadow-2xl p-6 lg:p-6 xl:p-8">
+              <div className="mb-5">
+                <h2 className="text-xl md:text-2xl font-bold text-[#1A1A1A] mb-1">
+                  Find Your Space
+                </h2>
+                <p className="text-sm text-[#555555]">
+                  Get started in less than 60 seconds
+                </p>
+              </div>
+
+              <form
+                ref={formRef}
+                onSubmit={handleSubmit}
+                method="POST"
+                action="https://forms.zohopublic.in/safeledgerprivatelimited/form/CoworkingSpaceAds2025/formperma/HTuo3_lPytGzlwDTG9N_3JGk_PLmoHAeQ8sQCYmfpS4/htmlRecords/submit"
+                acceptCharset="UTF-8"
+                className="space-y-4"
+              >
+                {/* Full Name */}
+                <div>
+                  <label
+                    htmlFor="heroFullName"
+                    className="block text-sm font-medium text-[#1A1A1A] mb-1.5"
+                  >
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    name="SingleLine"
+                    id="heroFullName"
+                    placeholder="Enter your full name"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2D7A4F] focus:border-transparent transition text-sm"
+                    required
+                  />
+                </div>
+
+                {/* Mobile Number */}
+                <div>
+                  <label
+                    htmlFor="heroMobile"
+                    className="block text-sm font-medium text-[#1A1A1A] mb-1.5"
+                  >
+                    Mobile Number
+                  </label>
+                  <div className="flex">
+                    <span className="inline-flex items-center px-3 text-sm text-gray-700 bg-gray-50 border border-r-0 border-gray-200 rounded-l-xl">
+                      +91
+                    </span>
+                    <input
+                      type="tel"
+                      name="PhoneNumber_countrycode"
+                      id="heroMobile"
+                      placeholder="9876543210"
+                      className="flex-1 w-full px-4 py-3 border border-gray-200 rounded-r-xl focus:outline-none focus:ring-2 focus:ring-[#2D7A4F] focus:border-transparent transition text-sm"
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div>
+                  <label
+                    htmlFor="heroEmail"
+                    className="block text-sm font-medium text-[#1A1A1A] mb-1.5"
+                  >
+                    Your Email
+                  </label>
+                  <input
+                    type="email"
+                    name="Email"
+                    id="heroEmail"
+                    placeholder="you@company.com"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2D7A4F] focus:border-transparent transition text-sm"
+                    required
+                  />
+                </div>
+
+                {/* Submit */}
+                <button
+                  type="submit"
+                  className="w-full bg-[#1FA971] hover:bg-[#1E5C3A] text-white font-semibold py-3.5 px-6 rounded-full transition-colors flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <span>Search Space</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                {/* Consent Text */}
+                <p className="text-xs text-gray-500 text-center leading-relaxed">
+                  By clicking above, you consent to our team contacting you
+                  about relevant workspace solutions. You can opt out anytime.
+                </p>
+              </form>
             </div>
           </div>
         </div>
       </div>
-
-      <PopupForm isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
-    </>
+    </section>
   );
 };
 

@@ -1,63 +1,174 @@
 "use client";
-import React from "react";
-import Image from "next/image";
+import React, { useState } from "react";
+import { Check } from "lucide-react";
+import PopupForm from "./PopupForm";
 
-import { ArrowRight } from "lucide-react";
-import BgImage from "../../../public/assets/images/homepage/new_bg_img.svg";
-import BgImage2 from "../../../public/assets/images/homepage/mobile_bg.svg";
+type Plan = {
+  name: string;
+  price: string;
+  originalPrice: string;
+  subtitle: string;
+  featuresLabel: string;
+  features: string[];
+  popular?: boolean;
+};
 
-import Link from "next/link";
+const plans: Plan[] = [
+  {
+    name: "Basic",
+    price: "₹1,999",
+    originalPrice: "₹4,299",
+    subtitle: "+ Govt. fees",
+    featuresLabel: "Includes:",
+    features: [
+      "Company name approval in 2–4 days",
+      "DSC + DIN for directors",
+      "SPICe+ & PAN/TAN filing",
+      "Incorporation Certificate",
+      "PF, ESIC, INC-20A",
+    ],
+  },
+  {
+    name: "Plus",
+    price: "₹6,999",
+    originalPrice: "₹8,499",
+    subtitle: "+ Govt. fees",
+    featuresLabel: "Everything in Basic, plus:",
+    features: [
+      "Digital welcome kit",
+      "MSME registration",
+      "Startup India recognition",
+    ],
+    popular: true,
+  },
+  {
+    name: "Premium",
+    price: "₹8,999",
+    originalPrice: "₹13,999",
+    subtitle: "+ Govt. fees",
+    featuresLabel: "Everything in Plus, and:",
+    features: [
+      "DPIIT recognition",
+      "Pitch deck creation",
+      "Trademark registration",
+    ],
+  },
+];
 
-const HeroSection = () => {
+const PricingSection = () => {
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
+
   return (
-    <>
-      <div className="relative flex flex-col max-w-[1200px] mx-auto justify-center items-center px-4 md:px-0 py-4 md:py-10">
-        <div className="w-full text-center mb-6 md:mb-8">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#2F2F2F] bg-gradient-to-r from-[#2F2F2F] to-[#2F2F2F] bg-clip-text text-transparent leading-tight">
-            Explore Our Premium Space
+    <section className="bg-white py-16 md:py-20 px-4 md:px-8 lg:px-20">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl pb-2 font-bold mb-4 bg-[linear-gradient(90deg,_#409070_30.2%,_#045C38_52.68%)] bg-clip-text text-transparent">
+            Plans that 
+            grow with you
           </h2>
+          <p className="text-base md:text-lg text-[#555555] max-w-2xl mx-auto">
+            No hidden fees. No long-term lock-ins. Cancel anytime. A Virtual
+            Office Cost Package that Suits You.
+          </p>
         </div>
-        <div className="relative rounded-xl sm:rounded-2xl md:rounded-3xl z-10  md:pl-10 w-full max-w-[100%] shadow-lg overflow-hidden">
-          {/* Background Image inside the card - No Filter */}
-          <div className="absolute inset-0 z-0">
-            <Image
-              src={BgImage2}
-              alt="Modern office building"
-              fill
-              className="object-cover md:hidden"
-              priority
-            />
-            <Image
-              src={BgImage}
-              alt="Modern office building"
-              fill
-              className="object-cover hidden md:block"
-              priority
-            />
-          </div>
 
-          {/* Content over the image - Centered Vertically */}
-          <div className="relative z-10 h-full flex flex-col justify-start md:justify-center px-4  sm:px-5 py-3 sm:py-8 md:px-10 space-y-6">
-            <h3 className="text-[20px] sm:text-[20px] md:text-3xl md:max-w-[250px] md:max-w-[550px] font-semibold text-white text-center text-left">
-              Position your company at Gurugram&apos;s most prestigious business
-              address.
-            </h3>
-            <div className="flex justify-start">
-              <Link href="/about-us">
-                <button className="bg-[#FEEED6] hover:opacity-90 hover:scale-95 text-[#2F2F2F]  px-4 py-1 sm:px-6  rounded-xl text-[10px] md:text-lg font-bold  transition duration-300 flex items-center gap-2 cursor-pointer">
-                  Visit Now!{" "}
-                  <ArrowRight className="size-3 sm:size-5" strokeWidth={3} />
-                </button>
-              </Link>
-            </div>
-          </div>
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7 max-w-6xl mx-auto">
+          {plans.map((plan, idx) => {
+            const isPopular = plan.popular;
+            return (
+              <div
+                key={idx}
+                className="bg-white rounded-2xl border border-gray-200 overflow-hidden flex flex-col shadow-sm hover:shadow-md transition-shadow duration-300"
+              >
+                {/* Top Section */}
+                <div
+                  className={`px-7 py-7 ${
+                    isPopular ? "bg-[#0D4A2B] text-white" : "bg-white"
+                  }`}
+                >
+                  {/* Plan Name + Badge */}
+                  <div className="flex items-center gap-2 mb-5">
+                    <h3
+                      className={`text-2xl font-bold ${
+                        isPopular ? "text-white" : "text-[#1A1A1A]"
+                      }`}
+                    >
+                      {plan.name}
+                    </h3>
+                    {isPopular && (
+                      <span className="bg-white text-[#0D4A2B] text-[10px] font-semibold px-2.5 py-1 rounded-full">
+                        Most Popular
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Price */}
+                  <div className="flex items-baseline gap-2 mb-1">
+                    <span
+                      className={`text-3xl md:text-4xl font-bold ${
+                        isPopular ? "text-white" : "text-[#1A1A1A]"
+                      }`}
+                    >
+                      {plan.price}
+                    </span>
+                    <span
+                      className={`text-base line-through ${
+                        isPopular ? "text-white/60" : "text-gray-400"
+                      }`}
+                    >
+                      {plan.originalPrice}
+                    </span>
+                  </div>
+                  <p
+                    className={`text-sm mb-6 ${
+                      isPopular ? "text-white/80" : "text-[#555555]"
+                    }`}
+                  >
+                    {plan.subtitle}
+                  </p>
+
+                  {/* CTA */}
+                  <button
+                    onClick={() => setIsPopupOpen(true)}
+                    className={`w-full font-semibold py-3 px-6 rounded-lg transition-colors cursor-pointer ${
+                      isPopular
+                        ? "bg-[#3FA573] hover:bg-[#34925f] text-white"
+                        : "bg-white border border-gray-200 text-[#2D7A4F] hover:bg-[#F4FAF6]"
+                    }`}
+                  >
+                    Choose Plan
+                  </button>
+                </div>
+
+                {/* Bottom Section — Features */}
+                <div className="px-7 py-6 border-t border-gray-100 bg-white flex-1">
+                  <p className="text-sm font-semibold text-[#1A1A1A] mb-4">
+                    {plan.featuresLabel}
+                  </p>
+                  <ul className="space-y-3">
+                    {plan.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-2.5">
+                        <Check
+                          className="w-4 h-4 text-[#3FA573] flex-shrink-0 mt-0.5"
+                          strokeWidth={3}
+                        />
+                        <span className="text-sm text-[#1A1A1A]">
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
-
-      {/* Popup Form - Positioned outside the section */}
-      {/* {showPopup && <PopupForm isOpen={showPopup} onClose={() => setShowPopup(false)} />} */}
-    </>
+      <PopupForm isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
+    </section>
   );
 };
 
-export default HeroSection;
+export default PricingSection;
