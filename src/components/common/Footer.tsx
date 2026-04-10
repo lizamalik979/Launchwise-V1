@@ -27,7 +27,7 @@ const Footer = () => {
 
   return (
     <>
-      <footer className="bg-[#1C1C1C] text-[white]">
+      <footer className="bg-[#007646] text-white">
         {/* Main Footer Content */}
         <div className="px-4 md:px-8 lg:px-20 py-12">
           <div className="max-w-7xl mx-auto">
@@ -38,7 +38,7 @@ const Footer = () => {
                 <div className="flex items-center gap-2">
                   <Image src={LaunchwiseLogo} alt="Launchwise Logo" />
                 </div>
-                <p className="text-[#2F2F2F] text-sm leading-relaxed">
+                <p className="text-white/80 text-sm leading-relaxed">
                   Where ambition finds its space. Join Gurgaon&apos;s most inspiring workspace management company and take your career to the next level.
                 </p>
                 <div className="flex gap-4">
@@ -121,7 +121,7 @@ const Footer = () => {
                 <h4 className="text-lg font-semibold mb-4">Ready To Start Your Journey?</h4>
                 <button
                   onClick={() => setIsPopupOpen(true)}
-                  className="bg-[#1FA971] text-white font-semibold py-2 px-6 rounded-xl cursor-pointer transition-colors"
+                  className="bg-[#2D7A4F] hover:bg-[#164A2D] text-white font-semibold py-2 px-6 rounded-full cursor-pointer transition-colors"
                 >
                   Get Quote
                 </button>
@@ -221,7 +221,7 @@ const Footer = () => {
                 <h4 className="text-md font-medium mb-4 font-poppins">Ready To Start Your Journey?</h4>
                 <button
                   onClick={() => setIsPopupOpen(true)}
-                  className="bg-[#1FA971] text-white font-semibold py-2 px-6 rounded-xl cursor-pointer transition-colors"
+                  className="bg-[#2D7A4F] hover:bg-[#164A2D] text-white font-semibold py-2 px-6 rounded-full cursor-pointer transition-colors"
                 >
                   Get Quote
                 </button>

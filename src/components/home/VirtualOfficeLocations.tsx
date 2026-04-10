@@ -1,9 +1,10 @@
 "use client";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { Mail, Phone, Wifi, Clock, MapPin, Building2 } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Pagination, Autoplay } from "swiper/modules";
+import { Navigation, Pagination } from "swiper/modules";
+import type { Swiper as SwiperClass } from "swiper";
 import { useRouter } from "next/navigation";
 import one from "../../../public/assets/images/homepage/one.png";
 import two from "../../../public/assets/images/homepage/two.png";
@@ -12,253 +13,148 @@ import four from "../../../public/assets/images/homepage/four.png";
 import five from "../../../public/assets/images/homepage/five.png";
 import PopupForm from "./PopupForm";
 
-// Import Swiper styles
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-// Location data array
-const locationData = [
+const cities = [
   {
     id: 1,
-    title: "Udyog Vihar Business Center",
+    name: "Gurugram",
     locationId: "udyog-vihar-business-center",
-    price: "₹14,000",
-    address: "Udyog Vihar, Phase 1, Gurgaon",
+    price: "₹5999/month",
     image: one,
-    imageAlt: "Udyog Vihar Business Center",
-    services: [
-      { icon: Mail, text: "Mail Service" },
-      { icon: Phone, text: "Phone Support" },
-      { icon: Wifi, text: "High-Speed WiFi" },
-      { icon: Clock, text: "24/7 Access" },
-    ],
-    features: [
-      "Mail Handling",
-      "Phone Support",
-      "Meeting Room Access",
-      "Business Address",
-    ],
   },
   {
     id: 2,
-    title: "Sector 32 Workspace",
+    name: "Delhi",
     locationId: "sector-32-workspace",
-    price: "₹13,500",
-    address: "Sector 32, Gurgaon",
+    price: "₹4999/month",
     image: two,
-    imageAlt: "Sector 32 Workspace",
-    services: [
-      { icon: Mail, text: "Mail Service" },
-      { icon: Phone, text: "Phone Support" },
-      { icon: Building2, text: "Prime Location" },
-      { icon: Clock, text: "Business Hours" },
-    ],
-    features: [
-      "Mail Handling",
-      "Phone Support",
-      "Meeting Room Access",
-      "Business Address",
-    ],
   },
   {
     id: 3,
-    title: "Sector 44 Corporate Hub",
+    name: "Bangalore",
     locationId: "sector-44-corporate-hub",
-    price: "₹16,500",
-    address: "Sector 44, Gurgaon",
+    price: "₹6999/month",
     image: three,
-    imageAlt: "Sector 44 Corporate Hub",
-    services: [
-      { icon: Mail, text: "Mail Service" },
-      { icon: Phone, text: "Dedicated Line" },
-      { icon: Wifi, text: "High-Speed WiFi" },
-      { icon: Clock, text: "24/7 Access" },
-    ],
-    features: [
-      "Premium Address",
-      "Dedicated Phone Line",
-      "Secretary Services",
-      "Conference Room",
-    ],
   },
   {
     id: 4,
-    title: "Golf Course Extension",
+    name: "Mumbai",
     locationId: "golf-course-extension",
-    price: "₹17,500",
-    address: "Golf Course Extension Road, Gurgaon",
+    price: "₹5999/month",
     image: four,
-    imageAlt: "Golf Course Extension",
-    services: [
-      { icon: Mail, text: "Mail Service" },
-      { icon: Phone, text: "Phone Support" },
-      { icon: Building2, text: "Prime Location" },
-      { icon: Clock, text: "24/7 Access" },
-    ],
-    features: [
-      "Mail Handling",
-      "Phone Support",
-      "Meeting Room Access",
-      "Business Address",
-    ],
   },
   {
     id: 5,
-    title: "MG Road Corporate Center",
+    name: "Pune",
     locationId: "mg-road-corporate-center",
-    price: "₹18,000",
-    address: "MG Road, Sector 28, Gurgaon",
+    price: "₹4999/month",
     image: five,
-    imageAlt: "MG Road Corporate Center",
-    services: [
-      { icon: Mail, text: "Mail Service" },
-      { icon: Phone, text: "Dedicated Line" },
-      { icon: Wifi, text: "High-Speed WiFi" },
-      { icon: Clock, text: "24/7 Access" },
-    ],
-    features: [
-      "Premium Address",
-      "Dedicated Phone Line",
-      "Secretary Services",
-      "Conference Room",
-    ],
+  },
+  {
+    id: 6,
+    name: "Hyderabad",
+    locationId: "udyog-vihar-business-center",
+    price: "₹6999/month",
+    image: one,
+  },
+  {
+    id: 7,
+    name: "Chennai",
+    locationId: "sector-32-workspace",
+    price: "₹5999/month",
+    image: two,
   },
 ];
 
-const VirtualOfficeLocations = () => {
+const CitiesSection = () => {
   const [isPopupOpen, setIsPopupOpen] = useState(false);
+  const swiperRef = useRef<SwiperClass | null>(null);
   const router = useRouter();
 
-  const handleCardClick = (locationId: string) => {
-    router.push(`/locations/${locationId}`);
-  };
-
-  const handleGetStartedClick = (e: React.MouseEvent) => {
-    e.stopPropagation(); // Prevent card click when button is clicked
-    setIsPopupOpen(true);
-  };
-
   return (
-    <div className="bg-gray-50 py-1 px-4 md:px-8 lg:px-20">
-      <div className="max-w-6xl mx-auto">
-        {/* Header Section */}
-        <div className="text-center mt-4 mb-8">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3">
-            <span className="text-black"> Virtual Office Locations </span>
-            <span className="text-[#1FA971]">Across India</span>{" "}
+    <section className="bg-white py-16 md:py-20 px-4 md:px-8 lg:px-20">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-10">
+          <p className="text-xs md:text-sm font-medium text-[#5C5C5C] uppercase tracking-wider mb-3">
+            Our Network, Trusted by 10,000+ Virtual Office Users
+          </p>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold  mb-4 bg-gradient-to-r from-[#409070] via-[#045C38] to-[#045C38] bg-clip-text text-transparent">
+            Available in 7 Cities{" "}
+            Across India
           </h2>
-          <p className="text-[#6C7F93] text-lg max-w-2xl mx-auto">
-            Establish an office with a premium commercial address in India’s
-            prime business locations and build trust with clients, partners, and
-            authorities.
+          <p className="text-base md:text-lg text-[#252525] max-w-2xl mx-auto">
+            From metros to emerging business hubs, find a premium virtual office address wherever your business takes you.
           </p>
         </div>
 
-        {/* Cards Swiper */}
+        {/* Carousel */}
         <div className="relative">
+          {/* Left Arrow */}
+          <button
+            onClick={() => swiperRef.current?.slidePrev()}
+            aria-label="Previous"
+            className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 w-11 h-11 items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:bg-[#2D7A4F] hover:text-white hover:border-[#2D7A4F] transition-colors cursor-pointer"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          {/* Right Arrow */}
+          <button
+            onClick={() => swiperRef.current?.slideNext()}
+            aria-label="Next"
+            className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 w-11 h-11 items-center justify-center rounded-full bg-white border border-gray-200 shadow-md hover:bg-[#2D7A4F] hover:text-white hover:border-[#2D7A4F] transition-colors cursor-pointer"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+
           <Swiper
-            modules={[Pagination, Autoplay]}
-            spaceBetween={32}
+            modules={[Navigation, Pagination]}
+            onBeforeInit={(swiper) => {
+              swiperRef.current = swiper;
+            }}
+            spaceBetween={24}
             slidesPerView={1}
             breakpoints={{
-              768: {
-                slidesPerView: 2,
-                spaceBetween: 32,
-              },
-              1024: {
-                slidesPerView: 3,
-                spaceBetween: 32,
-              },
+              640: { slidesPerView: 2, spaceBetween: 20 },
+              1024: { slidesPerView: 3, spaceBetween: 24 },
             }}
-            pagination={{
-              clickable: true,
-              type: "bullets",
-            }}
-            loop={true}
-            autoplay={{
-              delay: 2000,
-              disableOnInteraction: false,
-            }}
-            className="virtual-office-swiper"
+            pagination={{ clickable: true, type: "bullets" }}
+            className="cities-swiper"
           >
-            {locationData.map((location) => (
-              <SwiperSlide key={location.id}>
-                <div
-                  className="bg-white rounded-xl overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-105"
-                  onClick={() => handleCardClick(location.locationId)}
-                >
+            {cities.map((city) => (
+              <SwiperSlide key={city.id}>
+                <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-lg transition-shadow duration-300">
                   {/* Image */}
-                  <div className="h-40 relative">
+                  <div className="relative h-48 w-full">
                     <Image
-                      src={location.image}
-                      alt={location.imageAlt}
+                      src={city.image}
+                      alt={city.name}
                       fill
                       className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 33vw"
                     />
                   </div>
-
                   {/* Content */}
-                  <div className="p-4">
-                    {/* Title and Price */}
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="text-lg font-semibold mb-2 text-gray-800">
-                        {location.title}
-                      </h3>
-                      {/* <div className="text-right">
-                                                <span className="text-[#1FA971] font-bold text-lg">{location.price}</span>
-                                                <div className="text-gray-500 text-sm">/month</div>
-                                            </div> */}
-                    </div>
-
-                    {/* Address */}
-                    <div className="flex items-center text-gray-600 mb-3">
-                      <MapPin className="w-4 h-4 mr-2" />
-                      <span className="text-sm">{location.address}</span>
-                    </div>
-
-                    {/* Services Icons */}
-                    <div className="flex flex-wrap gap-3 mb-3">
-                      {location.services.map((service, index) => {
-                        const IconComponent = service.icon;
-                        return (
-                          <div
-                            key={index}
-                            className="flex items-center text-gray-600 text-sm"
-                          >
-                            <IconComponent className="w-4 h-4 mr-2" />
-                            <span>{service.text}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-
-                    {/* Features Included */}
-                    <div className="mb-4">
-                      <h4 className="text-sm font-semibold text-gray-700 mb-2">
-                        Features Included:
-                      </h4>
-                      <div className="flex flex-wrap gap-2">
-                        {location.features.map((feature, index) => (
-                          <span
-                            key={index}
-                            className="bg-gray-100 text-gray-700 px-2 py-1 rounded-full text-xs"
-                          >
-                            {feature}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Buttons */}
-                    <div className="flex gap-3">
-                      <button
-                        onClick={(e) => handleGetStartedClick(e)}
-                        className="flex-1 bg-white border border-gray-300 text-gray-700 cursor-pointer py-2 px-4 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors"
-                      >
-                        Get Started
-                      </button>
-                    </div>
+                  <div className="p-5">
+                    <h3 className="text-xl font-bold text-[#1A1A1A] mb-1">
+                      {city.name}
+                    </h3>
+                    <p className="text-sm text-[#555555] mb-4">
+                      Starting at{" "}
+                      <span className="font-semibold text-[#2D7A4F]">
+                        {city.price}
+                      </span>
+                    </p>
+                    <button
+                      onClick={() => router.push(`/locations/${city.locationId}`)}
+                      className="w-full bg-[#1FA971] hover:bg-[#1E5C3A] text-white font-semibold py-2.5 px-4 rounded-full transition-colors cursor-pointer"
+                    >
+                      Book Now
+                    </button>
                   </div>
                 </div>
               </SwiperSlide>
@@ -267,8 +163,8 @@ const VirtualOfficeLocations = () => {
         </div>
       </div>
       <PopupForm isOpen={isPopupOpen} onClose={() => setIsPopupOpen(false)} />
-    </div>
+    </section>
   );
 };
 
-export default VirtualOfficeLocations;
+export default CitiesSection;
