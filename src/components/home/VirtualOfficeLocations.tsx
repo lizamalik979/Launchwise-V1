@@ -76,7 +76,7 @@ const CitiesSection = () => {
 
   return (
     <section className="bg-white py-16 md:py-20 px-4 md:px-8 lg:px-20">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto ">
         {/* Header */}
         <div className="text-center mb-10">
           <p className="text-xs md:text-sm font-medium text-[#5C5C5C] uppercase tracking-wider mb-3">
